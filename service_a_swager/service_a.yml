@@ -20,11 +20,6 @@ paths:
             schema:
               $ref: '#/components/schemas/Client'
         required: true
-      responses:
-        '200':
-          $ref: '#/components/responses/200'
-        '404':
-          $ref: '#/components/responses/404'
 
 components:
   schemas:
