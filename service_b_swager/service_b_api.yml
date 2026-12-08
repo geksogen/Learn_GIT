@@ -84,7 +84,6 @@ components:
               description: Скидка
         phoneNumber:
           maxLength: 2000
-          minLength: 50
           type: string
           description: Телефон клиента
           example: +7 999 888 45 66

@@ -4,18 +4,34 @@ on:
     branches:
       - main
       - master
+  pull_request:
+
 permissions:
   contents: write
 
 jobs:
-  deploy:
+  validate:
+    name: Lint OpenAPI specs (Spectral)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Падает на ошибках правил spectral:oas (.spectral.yml), warnings не блокируют
+      - run: npx --yes @stoplight/spectral-cli lint service_a_swager/service_a.yml service_b_swager/service_b_api.yml
+
+  deploy:
+    name: Build and publish docs
+    needs: validate
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: 3.x
-      - uses: actions/cache@v3
+      - uses: actions/cache@v4
         with:
           key: ${{ github.ref }}
           path: .cache
@@ -25,5 +41,4 @@ jobs:
       - run: pip install beautifulsoup4>=4.11.1
       - run: pip install mkdocs_puml
       - run: pip install mkdocs-swagger-ui-tag      # Render Swagger
-      - run: mkdocs gh-deploy --force
-      - run: mkdocs gh-deploy --force
+      - run: mkdocs gh-deploy --force --strict      # strict: битые ссылки и nav = красный билд
