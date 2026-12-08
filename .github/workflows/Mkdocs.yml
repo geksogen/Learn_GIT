@@ -21,6 +21,28 @@ jobs:
       # Падает на ошибках правил spectral:oas (.spectral.yml), warnings не блокируют
       - run: npx --yes @stoplight/spectral-cli lint service_a_swager/service_a.yml service_b_swager/service_b_api.yml
 
+  preview:
+    name: Build docs preview (artifact)
+    needs: validate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+      - uses: actions/cache@v4
+        with:
+          key: preview-${{ github.ref }}
+          path: .cache
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+      # Ревьюер: Checks -> Build docs preview -> Summary -> Artifacts -> скачать zip, распаковать, открыть index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-preview-pr-${{ github.event.number }}
+          path: site/
+
   deploy:
     name: Build and publish docs
     needs: validate
@@ -35,10 +57,5 @@ jobs:
         with:
           key: ${{ github.ref }}
           path: .cache
-      - run: pip install mkdocs-material
-      - run: pip install mkdocs-mermaid2-plugin
-      - run: pip install pillow cairosvg
-      - run: pip install beautifulsoup4>=4.11.1
-      - run: pip install mkdocs_puml
-      - run: pip install mkdocs-swagger-ui-tag      # Render Swagger
+      - run: pip install -r requirements.txt
       - run: mkdocs gh-deploy --force --strict      # strict: битые ссылки и nav = красный билд
