@@ -1,0 +1,7 @@
+mkdocs-material
+mkdocs-mermaid2-plugin
+mkdocs_puml
+mkdocs-swagger-ui-tag
+pillow
+cairosvg
+beautifulsoup4>=4.11.1
