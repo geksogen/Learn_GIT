@@ -1,4 +1,12 @@
 site_name: My test CI\CD for Documentations
+
+nav:
+  - Главная: index.md
+  - Архитектура IoT (MQTT): MQTT_IoT.md
+  - API сервисов:
+      - Service A: service_a_api.md
+      - Service B: service_b_api.md
+
 theme:
   name: material
   features:

@@ -1,6 +1,14 @@
-## Welcome
+# Welcome
 
-* MQTT_IoT
-* Sequence Diagram
-* Swagwr-Service-A
-* Swager-Service-B
+Добро пожаловать на тестовый портал документации. Здесь показано, как документация
+ведётся прямо в репозитории GitHub и автоматически собирается через CI/CD.
+
+Разделы портала:
+
+* [Архитектура IoT-системы (MQTT)](MQTT_IoT.md) — C4-диаграмма, sequence-диаграмма и примеры кода
+* [API Service A](service_a_api.md) — Swagger-спецификация сервиса A
+* [API Service B](service_b_api.md) — Swagger-спецификация сервиса B
+
+??? tip "Как это работает"
+    Markdown-файлы из папки `docs/` публикуются в репозитории, а GitHub Actions
+    собирает сайт сборщиком MkDocs и деплоит на GitHub Pages при каждом push.
