@@ -25,6 +25,7 @@ paths:
           $ref: '#/components/responses/200'
         '404':
           $ref: '#/components/responses/404'
+components:
   schemas:
     Client:
       description: Информация о клиенте
