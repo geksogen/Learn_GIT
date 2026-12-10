@@ -1,0 +1,9 @@
+extends: existence
+message: 'Правильное написание: «%s»'
+level: error
+ignorecase: true
+link: https://docs.github.com
+tokens:
+  - swager
+  - githb
+  - mkdoc-material

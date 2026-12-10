@@ -1,0 +1,6 @@
+﻿extends: repetition
+message: 'Повтор слова: «%s»'
+level: error
+alpha: true
+tokens:
+  - '[\p{L}\p{N}-]+'
