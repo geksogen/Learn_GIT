@@ -22,6 +22,7 @@
 | `mkdocs.yml` | Сайт: тема Material, меню, плагины (Mermaid, PlantUML, Swagger UI) |
 | `requirements.txt` | Зависимости сборки |
 | `.spectral.yml` | Правила линтинга OpenAPI (набор `spectral:oas`) |
+| `.vale.ini`, `.vale/styles/` | Настройка текстового линтера Vale и кастомный стиль `Learn_GIT` |
 | `.github/workflows/Mkdocs.yml` | Сам пайплайн CI/CD |
 
 ## Этапы пайплайна
@@ -30,9 +31,10 @@
 правка в ветке ──> pull request ──> merge в master ──> публикация на GitHub Pages
                     │
                     ├─ 1. Spectral: линтинг OpenAPI-спецификаций
-                    ├─ 2. mkdocs build --strict: сборка с проверкой
+                    ├─ 2. Vale: линтинг текста документации (Markdown)
+                    ├─ 3. mkdocs build --strict: сборка с проверкой
                     │     битых ссылок, несуществующих пунктов меню
-                    └─ 3. preview-артефакт: собранный сайт (zip) можно
+                    └─ 4. preview-артефакт: собранный сайт (zip) можно
                           скачать и посмотреть до мержа
 ```
 
@@ -40,12 +42,18 @@
 2. **Линтинг контрактов** — [Spectral](https://github.com/stoplightio/spectral) проверяет OpenAPI:
    каждый запрос/ответ описан, ссылки `$ref` существуют, есть `responses`.
    Ошибка линтера — красный чек, мержить нельзя.
-3. **Строгая сборка сайта** — `mkdocs build --strict`: любая битая внутренняя
+3. **Линтинг текста** — [Vale](https://vale.sh) проверяет сам Markdown: повторяющиеся
+   слова («<!-- vale off -->здесь здесь<!-- vale on -->»), опечатки в терминах
+   (`<!-- vale off -->swager<!-- vale on -->` вместо `swagger`).
+   Готовые английские стили для русского текста бесполезны, поэтому стиль
+   `Learn_GIT` написан руками (`.vale/styles/Learn_GIT/`). На PR ошибки
+   видны как аннотации прямо у строк вкладки Files changed.
+4. **Строгая сборка сайта** — `mkdocs build --strict`: любая битая внутренняя
    ссылка или пункт меню, ведущий в никуда, роняют сборку.
-4. **Preview на PR** — job собирает сайт в артефакт: Checks → job
+5. **Preview на PR** — job собирает сайт в артефакт: Checks → job
    `Build docs preview` → Summary → Artifacts. Скачал zip — открыл `index.html`
    — увидел, что получится после мержа, не публикуя ничего в интернете.
-5. **Деплой** — после merge в `master` job `deploy` пересобирает сайт и
+6. **Деплой** — после merge в `master` job `deploy` пересобирает сайт и
    публикует на GitHub Pages.
 
 ## Что ловит пайплайн (живые примеры)
@@ -60,6 +68,11 @@
 На обоих PR видно: чек `Lint OpenAPI specs (Spectral)` красный, кнопка
 Merge заблокирована защитой ветки.
 
+Для Vale такой демо-цикл прямо в истории коммитов этого README: коммит с
+файлом «<!-- vale off -->здесь здесь<!-- vale on -->» и «<!-- vale off -->swager<!-- vale on -->»
+сделал чек `Lint prose (Vale)` красным,
+следующий коммит вернул его в зелёное состояние.
+
 ## Попробовать локально
 
 ```bash
@@ -67,4 +80,6 @@ pip install -r requirements.txt
 mkdocs serve        # сайт на http://127.0.0.1:8000
 mkdocs build --strict   # сборка с проверками, как в CI
 npx @stoplight/spectral-cli lint service_a_swager/service_a.yml service_b_swager/service_b_api.yml
+# Vale — отдельная утилита, скачать бинарник: https://vale.sh
+vale docs README.md # проверка текста, конфиг .vale.ini подхватывается сам
 ```
