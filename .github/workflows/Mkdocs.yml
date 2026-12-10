@@ -21,6 +21,18 @@ jobs:
       # Падает на ошибках правил spectral:oas (.spectral.yml), warnings не блокируют
       - run: npx --yes @stoplight/spectral-cli lint service_a_swager/service_a.yml service_b_swager/service_b_api.yml
 
+  prose:
+    name: Lint prose (Vale)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: errata-ai/vale-action@v3.0.0
+        with:
+          sync: "false"          # стили закоммичены в .vale/styles, качать нечего
+          filter_mode: nofilter  # проверять файлы целиком, а не только новые строки
+          fail_level: error      # alert уровня error = красный чек
+          token: ${{ secrets.GITHUB_TOKEN }}
+
   preview:
     name: Build docs preview (artifact)
     needs: validate
