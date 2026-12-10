@@ -1,0 +1,11 @@
+extends: spelling
+message: 'Возможная опечатка: «%s»'
+level: error
+custom: true
+dictionaries:
+  - ru_RU
+filters:
+  - '[A-Za-z0-9_+./-]+'
+  - '[,;:.!?]'
+ignore:
+  - project.txt

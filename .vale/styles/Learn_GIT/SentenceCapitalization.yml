@@ -1,0 +1,5 @@
+extends: existence
+message: 'Новое предложение — с большой буквы'
+level: warning
+raw:
+  - '[.!?]\s+[а-яё]'
