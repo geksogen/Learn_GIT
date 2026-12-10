@@ -1,0 +1,5 @@
+extends: existence
+message: 'Лишний пробел перед знаком препинания'
+level: error
+raw:
+  - '[а-яёА-ЯЁ)\]"'']\s+[,;:.!?]'

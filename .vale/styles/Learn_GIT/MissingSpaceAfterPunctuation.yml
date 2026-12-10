@@ -1,0 +1,5 @@
+extends: existence
+message: 'После «,» или «;» нужен пробел'
+level: error
+raw:
+  - '[а-яёА-ЯЁ][,;][^\s]'
